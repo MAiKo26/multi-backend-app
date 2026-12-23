@@ -7,6 +7,7 @@ This project is a multi-backend full-stack application demonstrating my skills w
 - **Express.js (Node.js)**
 - **Spring Boot (Java)**
 - **ASP.NET Core (C#)**
+- **Axum (Rust)**
 
 The front end is built with **Vite** and **React Router**, allowing the user to interact with one backend at a time. It showcases multiple features, focusing on **authentication**, dynamic dashboards, and modular functionality.
 
@@ -41,63 +42,51 @@ Here is a structured list of features I plan to implement. Each feature will be 
 ### **Core Features**
 
 - **Authentication System**
-
   - User registration and login (email/password-based)
   - Password recovery with tokens
   - Secure password hashing
 
 - **User Profile Management**
-
   - View and update profile details (name, avatar, etc.)
   - Change password
   - Upload profile picture
 
 - **TODO CRUD App**
-
   - Add, edit, delete, and mark TODOs as complete
   - Filter/sort TODOs based on status
 
 - **Real-Time WebSocket Chat**
-
   - Send and receive messages in real-time
   - Room-based or user-to-user chat functionality
 
 - **Dashboard Analytics and Charts**
-
   - Display user stats (e.g., last login, tasks completed)
   - Visualize data using charts (Chart.js or Recharts)
 
 - **File Storage and Management**
-
   - Upload/download files (images, PDFs)
   - Manage files with previews
 
 - **Notifications System**
-
   - Send notifications for important events (e.g., new messages, TODO status)
   - Allow users to mark notifications as read/unread
 
 - **Multi-Role Access Control**
-
   - Define roles like `user` and `admin`
   - Admins can view/manage users and permissions
 
 - **Activity Logs/Audit Trail**
-
   - Log user actions (e.g., logins, CRUD operations)
   - Display activity history to admins
 
 - **External API Integration**
-
   - Fetch and display data from third-party APIs (e.g., weather, GitHub)
 
 - **Dark Mode & Preferences Management**
-
   - Toggle dark/light mode
   - Save and persist user preferences
 
 - **Reports Generation**
-
   - Generate and download reports (PDF/Excel) for activity logs or tasks
 
 ---
