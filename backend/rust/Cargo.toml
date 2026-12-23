@@ -1,0 +1,36 @@
+[package]
+name = "rust-backend"
+version = "0.1.0"
+edition = "2024"
+description = "Rust/Axum backend mirroring the Express + Go backends"
+
+[dependencies]
+axum = { version = "0.8", features = ["ws", "multipart"] }
+tokio = { version = "1", features = ["full"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.7", features = ["cors", "fs", "trace"] }
+tower_governor = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dotenvy = "0.15"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+thiserror = "2"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "chrono", "uuid", "derive"] }
+bcrypt = "0.19"
+jsonwebtoken = { version = "12", features = ["rust_crypto"] }
+lettre = { version = "0.11", default-features = false, features = ["tokio1", "tokio1-rustls-tls", "smtp-transport", "builder"] }
+futures-util = "0.3"
+mime_guess = "2"
+
+[dev-dependencies]
+http-body-util = "0.1"
+tempfile = "3"
+tokio-tungstenite = "0.30"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
