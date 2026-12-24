@@ -1,6 +1,6 @@
 import { toast } from "@/hooks/use-toast";
 import useStore from "@/store/useStore";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 
 interface Message {
   roomId: string;
@@ -13,19 +13,10 @@ interface Message {
 
 export function useChat({ room }: { room: string }) {
   const { currentUser, token } = useStore();
-  const username = currentUser!.name;
   const email = currentUser!.email;
   const [rooms, setRooms] = useState<Record<string, Message[]>>({});
-  const [socket, setSocket] = useState<WebSocket | null>(null);
+  const socket = useRef<WebSocket | null>(null);
   const [isConnected, setIsConnected] = useState(false);
-
-  // Initialize room if it doesn't exist
-  useEffect(() => {
-    setRooms((prev) => ({
-      ...prev,
-      [room]: prev[room] || [],
-    }));
-  }, [room]);
 
   useEffect(() => {
     const ws = new WebSocket(`ws://localhost:3636/chat/${room}`);
@@ -68,16 +59,17 @@ export function useChat({ room }: { room: string }) {
       setIsConnected(false);
     };
 
-    setSocket(ws);
+    socket.current = ws;
 
     return () => {
+      socket.current = null;
       ws.close();
     };
-  }, [room]);
+  }, [room, token]);
 
   const sendMessage = useCallback(
     (content: string) => {
-      if (socket?.readyState === WebSocket.OPEN) {
+      if (socket.current?.readyState === WebSocket.OPEN) {
         const message: Message = {
           content,
           roomId: room,
@@ -85,14 +77,14 @@ export function useChat({ room }: { room: string }) {
           createdAt: new Date().toISOString(),
         };
 
-        socket.send(JSON.stringify(message));
+        socket.current.send(JSON.stringify(message));
         setRooms((prev) => ({
           ...prev,
           [room]: [...(prev[room] || []), message],
         }));
       }
     },
-    [socket, username, email, room],
+    [email, room],
   );
 
   return {

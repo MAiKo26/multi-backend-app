@@ -1,6 +1,6 @@
 import { userInterface } from "@/interfaces/userInterface";
 import useStore from "@/store/useStore";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router";
 import { Input } from "../ui/input";
 import { SidebarMenuSubButton, SidebarMenuSubItem } from "../ui/sidebar";
@@ -9,16 +9,11 @@ import { Skeleton } from "../ui/skeleton";
 function ChatSearch({ currentUser }: { currentUser: userInterface }) {
   const { allUsers, isLoading, connectedUsers } = useStore();
   const [search, setSearch] = useState<string>("");
-  const [filteredUsers, setFilteredUsers] = useState<userInterface[]>([]);
-
-  useEffect(() => {
-    const filtered = allUsers.filter(
-      (user) =>
-        user.email.toLowerCase().includes(search.toLowerCase()) &&
-        user.email !== currentUser.email,
-    );
-    setFilteredUsers(filtered);
-  }, [search, allUsers]);
+  const filteredUsers = allUsers.filter(
+    (user) =>
+      user.email.toLowerCase().includes(search.toLowerCase()) &&
+      user.email !== currentUser.email,
+  );
 
   return (
     <div className="flex flex-col gap-2 pt-2">

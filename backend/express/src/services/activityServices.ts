@@ -2,6 +2,7 @@ import {eq} from "drizzle-orm";
 import {NextFunction, Request, Response} from "express";
 import {db} from "../db/db.ts";
 import {activityHistory} from "../db/schema.ts";
+import {getRouteParam} from "../lib/route-param.ts";
 
 // Get all activities
 export async function getAllActivities(
@@ -36,7 +37,7 @@ export async function getActivityByEmail(
   next: NextFunction
 ) {
   try {
-    const {email} = req.params;
+    const email = getRouteParam(req.params, "email");
 
     const activities = await db.query.activityHistory.findMany({
       where: eq(activityHistory.userId, email),

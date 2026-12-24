@@ -4,28 +4,17 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { formatDate } from "@/lib/utils";
 import { NotFound } from "@/pages/not-found";
-import useStore, { Project } from "@/store/useStore";
-import { Loader2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import useStore from "@/store/useStore";
 import { useParams } from "react-router";
 
 export default function ProjectDisplay() {
   const { projects } = useStore();
   const { projectId } = useParams();
-  const [project, setProject] = useState<Project>();
-  const [isLoadingCurrentProject, setIsLoadingCurrentProject] = useState(false);
-
-  useEffect(() => {
-    setIsLoadingCurrentProject(true);
-    setProject(projects.find((p) => p.id === projectId));
-    setIsLoadingCurrentProject(false);
-  }, []);
+  const project = projects.find((p) => p.id === projectId);
 
   if (!project) return <NotFound />;
 
-  return isLoadingCurrentProject ? (
-    <Loader2 className="animate-spin" />
-  ) : (
+  return (
     <Card>
       <CardHeader>
         <CardTitle>{project.name}</CardTitle>

@@ -4,6 +4,7 @@ import {db} from "../db/db.ts";
 import {tasks, taskComments, starredTasks} from "../db/schema.ts";
 import crypto from "crypto";
 import {logActivity} from "../lib/activity-logger.ts";
+import {getRouteParam} from "../lib/route-param.ts";
 
 export async function getAllTasks(
   req: Request,
@@ -41,7 +42,7 @@ export async function getAllTasksForProject(
   next: NextFunction
 ) {
   try {
-    const {projectId} = req.params;
+    const projectId = getRouteParam(req.params, "projectId");
     const projectTasks = await db.query.tasks.findMany({
       where: eq(tasks.projectId, projectId),
       with: {
@@ -98,7 +99,7 @@ export async function updateTask(
   next: NextFunction
 ) {
   try {
-    const {taskId} = req.params;
+    const taskId = getRouteParam(req.params, "taskId");
     const {name, description, finished} = req.body;
 
     const updatedTask = await db
@@ -132,7 +133,7 @@ export async function deleteTask(
   next: NextFunction
 ) {
   try {
-    const {taskId} = req.params;
+    const taskId = getRouteParam(req.params, "taskId");
     await db.delete(tasks).where(eq(tasks.id, taskId));
     res.status(200).json({message: "Task deleted successfully"});
   } catch (error) {
@@ -147,7 +148,7 @@ export async function addCommentToTask(
   next: NextFunction
 ) {
   try {
-    const {taskId} = req.params;
+    const taskId = getRouteParam(req.params, "taskId");
     const {content} = req.body;
     const commentId = crypto.randomBytes(16).toString("hex");
 
@@ -182,7 +183,7 @@ export async function starringTask(
   next: NextFunction
 ) {
   try {
-    const {taskId} = req.params;
+    const taskId = getRouteParam(req.params, "taskId");
     const userEmail = req.user?.email as string;
 
     const existingStar = await db.query.starredTasks.findFirst({

@@ -3,6 +3,7 @@ import {db} from "../db/db.ts";
 import {chatMessages, chatRooms} from "../db/schema.ts";
 import {asc, eq} from "drizzle-orm";
 import {ChatMessage} from "./webSocketService.ts";
+import {getRouteParam} from "../lib/route-param.ts";
 
 export async function getHistoryMessages(
   req: Request,
@@ -10,7 +11,7 @@ export async function getHistoryMessages(
   next: NextFunction
 ) {
   try {
-    const {roomId} = req.params;
+    const roomId = getRouteParam(req.params, "roomId");
 
     const messages = await db.query.chatMessages.findMany({
       where: eq(chatMessages.roomId, roomId),

@@ -67,7 +67,7 @@ export async function getUserDetailsBySession(
   try {
     const session = req.params.session;
 
-    if (!session) {
+    if (typeof session !== "string" || !session) {
       res.status(400).json({message: "No session ID provided"});
       return;
     }

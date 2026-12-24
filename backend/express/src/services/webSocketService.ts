@@ -48,6 +48,7 @@ export const connectGeneralChat: WebsocketRequestHandler = async (ws, req) => {
 
 export const connectPrivateChat: WebsocketRequestHandler = async (ws, req) => {
   const roomId = req.params.privateChat;
+  if (typeof roomId !== "string") return;
 
   const clients = rooms.get(roomId) || new Set<WebSocket>();
   rooms.set(roomId, clients);

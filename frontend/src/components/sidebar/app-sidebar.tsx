@@ -24,7 +24,7 @@ export function AppSidebar({
       className="bg-slate-50 text-slate-950 dark:bg-slate-950 dark:text-slate-50"
     >
       <SidebarHeader className="bg-slate-50 text-slate-950 dark:bg-slate-950 dark:text-slate-50">
-        <TeamSwitcher {...user} />
+        <TeamSwitcher />
       </SidebarHeader>
       <SidebarContent className="bg-slate-50 text-slate-950 dark:bg-slate-950 dark:text-slate-50">
         <NavMain items={data.navMain} user={user} />

@@ -3,6 +3,7 @@ import {NextFunction, Request, Response, Router} from "express";
 import {db} from "../db/db.ts";
 import {teams, teamMembers, users, UserRole} from "../db/schema.ts";
 import {logActivity} from "../lib/activity-logger.ts";
+import {getRouteParam} from "../lib/route-param.ts";
 
 // Get all teams (admin only)
 export async function getAllTeams(
@@ -67,7 +68,7 @@ export async function updateTeam(
   next: NextFunction
 ) {
   try {
-    const {id} = req.params;
+    const id = getRouteParam(req.params, "id");
     const {name} = req.body;
 
     const updatedTeam = await db
@@ -89,7 +90,7 @@ export async function deleteTeam(
   next: NextFunction
 ) {
   try {
-    const {id} = req.params;
+    const id = getRouteParam(req.params, "id");
     const team = await db.query.teams.findFirst({
       where: eq(teams.id, parseInt(id)),
     });
@@ -150,7 +151,7 @@ export async function getTeamsByUserEmail(
   next: NextFunction
 ) {
   try {
-    const {email} = req.params;
+    const email = getRouteParam(req.params, "email");
 
     const teams = await db.query.teams.findMany({
       columns: {

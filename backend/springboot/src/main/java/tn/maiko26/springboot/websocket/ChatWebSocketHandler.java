@@ -66,7 +66,7 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
         Set<WebSocketSession> roomSessions = rooms.get(roomId);
         if (roomSessions != null) {
             for (WebSocketSession client : roomSessions) {
-                if (client.isOpen() && !c   lient.equals(session)) {
+                if (client.isOpen() && !client.equals(session)) {
                     client.sendMessage(new TextMessage(messageJson));
                 }
             }

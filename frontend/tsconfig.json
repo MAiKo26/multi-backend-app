@@ -21,7 +21,7 @@
     "noFallthroughCasesInSwitch": true,
 
     /* Project-wide settings */
-    "baseUrl": ".",
+    "types": ["node"],
     "paths": {
       "@/*": ["./src/*"]
     }

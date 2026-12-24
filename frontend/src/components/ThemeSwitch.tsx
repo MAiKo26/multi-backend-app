@@ -1,5 +1,5 @@
 import { Menu, RadioGroup, Transition } from "@headlessui/react";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment } from "react";
 import { useTheme } from "../hooks/use-theme";
 
 const Sun = () => (
@@ -45,29 +45,15 @@ const Monitor = () => (
   </svg>
 );
 
-const Blank = () => <svg className="h-6 w-6" />;
-
 const ThemeSwitch = () => {
-  const [mounted, setMounted] = useState(false);
   const { theme, setTheme, resolvedTheme } = useTheme();
-
-  // When mounted on client, now we can show the UI
-  useEffect(() => setMounted(true), []);
 
   return (
     <div className="flex items-center">
       <Menu as="div" className="relative inline-block text-left">
         <div className="flex items-center justify-center hover:text-slate-500 dark:hover:text-slate-400">
           <Menu.Button aria-label="Theme switcher">
-            {mounted ? (
-              resolvedTheme === "dark" ? (
-                <Moon />
-              ) : (
-                <Sun />
-              )
-            ) : (
-              <Blank />
-            )}
+            {resolvedTheme === "dark" ? <Moon /> : <Sun />}
           </Menu.Button>
         </div>
         <Transition

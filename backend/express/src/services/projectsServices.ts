@@ -5,6 +5,7 @@ import {db} from "../db/db.ts";
 import {projectMembers, projects} from "../db/schema.ts";
 import {logActivity} from "../lib/activity-logger.ts";
 import {CustomError} from "../lib/custom-error.ts";
+import {getRouteParam} from "../lib/route-param.ts";
 
 export async function getAllProjects(
   req: Request,
@@ -12,7 +13,7 @@ export async function getAllProjects(
   next: NextFunction
 ) {
   try {
-    const {teamId} = req.params;
+    const teamId = getRouteParam(req.params, "teamId");
 
     if (!teamId) throw new CustomError("No team provided");
 
@@ -107,7 +108,7 @@ export async function deleteProject(
   next: NextFunction
 ) {
   try {
-    const {projectId} = req.params;
+    const projectId = getRouteParam(req.params, "projectId");
 
     const project = await db.query.projects.findFirst({
       where: eq(projects.id, projectId),

@@ -64,7 +64,7 @@ public class EmailSenderService : IEmailSenderService
 
         await client.ConnectAsync(_emailConfig.SmtpServer, _emailConfig.SmtpPort, SecureSocketOptions.StartTls);
         await client.AuthenticateAsync(_emailConfig.SmtpUsername, _emailConfig.SmtpPassword);
-        await client.SendAsync(message);
+        await client.SendAsync(new SmtpSendRequest(message));
         await client.DisconnectAsync(true);
     }
 }

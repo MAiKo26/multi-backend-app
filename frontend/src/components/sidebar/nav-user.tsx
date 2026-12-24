@@ -33,7 +33,7 @@ export function NavUser({
   avatar = data.user.avatar,
   email = data.user.email,
   role = data.user.role,
-}) {
+}: {name?: string; avatar?: string; email?: string; role?: string}) {
   const { isMobile } = useSidebar();
 
   return (
@@ -59,7 +59,7 @@ export function NavUser({
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent
-            className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
+            className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
             side={isMobile ? "bottom" : "right"}
             align="end"
             sideOffset={4}

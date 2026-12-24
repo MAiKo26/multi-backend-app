@@ -59,7 +59,7 @@ function SignInForm() {
         sessionStorage.setItem("authToken", response.token);
         setToken(response.token);
 
-        window.location.href = "/dashboard";
+        window.location.assign("/dashboard");
       } else {
         const response = await res.json();
 
